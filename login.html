@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Log In (No Password) — DHANZIQ</title>
+  <link rel="icon" type="image/svg+xml" href="images/dhanziq-logo.svg">
+  <meta name="description" content="Passwordless DHANZIQ user login collecting Name, E-Mail, Phone, Address, and Like Subject into the local SQLite database data/dhanziq.db.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login" data-base="">
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span class="current">Log In</span>
+      </nav>
+
+      <section class="page-hero">
+        <div class="page-hero-card" style="--subject-color:#4338ca; --subject-soft:#eef2ff">
+          <div class="page-hero-main">
+            <div class="hero-badge-row">
+              <span class="subject-tag">👤 No Password Required</span>
+              <span class="db-status-pill" id="dbStatusPill">Checking database…</span>
+            </div>
+            <h1>User Log In</h1>
+            <p>Enter your basic details below to sign in to <strong>DHANZIQ</strong> — no password needed. Your information is saved cleanly into the local database (<code>data/dhanziq.db</code>).</p>
+          </div>
+          <div class="subject-progress-panel">
+            <div class="progress-top">
+              <span class="progress-pct" id="dbTotalUsers">0</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted)">Stored Users</span>
+            </div>
+            <div class="progress-caption" id="dbPathLabel">SQLite: data/dhanziq.db</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="login-layout">
+        <!-- Passwordless Login Form -->
+        <section class="login-card">
+          <h2>Student Information Form</h2>
+          <p class="login-sub">All 5 fields are required. No password is asked.</p>
+
+          <div id="activeUserBanner" class="active-user-banner" style="display:none"></div>
+          <div id="loginFeedback" class="login-feedback" style="display:none"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-field">
+              <label for="uName">Name *</label>
+              <input type="text" id="uName" name="name" placeholder="Enter your full name" required autocomplete="name">
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="uEmail">E-Mail *</label>
+                <input type="email" id="uEmail" name="email" placeholder="example@gmail.com" required autocomplete="email">
+              </div>
+              <div class="form-field">
+                <label for="uPhone">Phone *</label>
+                <input type="tel" id="uPhone" name="phone" placeholder="9876543210" required autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="uAddress">Address *</label>
+              <textarea id="uAddress" name="address" rows="3" placeholder="Door No, Street, City, District, Pincode" required></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="uSubject">Like Subject *</label>
+              <select id="uSubject" name="like_subject" required>
+                <option value="">-- Select Your Favourite Subject --</option>
+                <optgroup label="Common Subjects">
+                  <option value="Tamil Common">Tamil Common</option>
+                  <option value="English">English</option>
+                  <option value="Maths Common">Maths Common</option>
+                </optgroup>
+                <optgroup label="Addition Subjects">
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Bio Botany">Bio Botany</option>
+                  <option value="Zoology">Zoology</option>
+                  <option value="History">History</option>
+                  <option value="Geography">Geography</option>
+                  <option value="Civics">Civics</option>
+                  <option value="Economics">Economics</option>
+                  <option value="Statistics">Statistics</option>
+                  <option value="Business Maths">Business Maths</option>
+                  <option value="Computer">Computer</option>
+                </optgroup>
+                <optgroup label="Competitive Exams &amp; Program">
+                  <option value="UPSC">UPSC</option>
+                  <option value="TNPSC">TNPSC</option>
+                  <option value="Front-End">Program — Front-End</option>
+                  <option value="Back-End">Program — Back-End</option>
+                  <option value="Java">Program — Java</option>
+                  <option value="Python">Program — Python</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="login-actions">
+              <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Save &amp; Log In to DHANZIQ →</button>
+              <button type="button" class="btn" id="clearFormBtn">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Local Database Viewer Info Card -->
+        <aside class="login-side-card">
+          <h3>Database Storage Details</h3>
+          <p>This website includes a real local <strong>SQLite</strong> database on your computer created automatically by <code>server.py</code>.</p>
+          <ul class="db-info-list">
+            <li><strong>DB File:</strong> <code>data/dhanziq.db</code></li>
+            <li><strong>Table:</strong> <code>users</code></li>
+            <li><strong>Columns:</strong> id, name, email, phone, address, like_subject, created_at</li>
+            <li><strong>Password:</strong> None (Passwordless login)</li>
+            <li><strong>Launcher:</strong> Double-click <code>START_SERVER.bat</code></li>
+          </ul>
+          <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:1rem">
+            <button type="button" class="btn btn-primary" id="exportCsvBtn">⬇ Export Database as CSV</button>
+            <button type="button" class="btn" id="refreshDbBtn">↻ Refresh Records</button>
+            <a href="index.html" class="btn">← Go to Home Page</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Stored Users Table -->
+      <section class="atoz-card" style="margin-bottom:3rem">
+        <div class="atoz-head">
+          <div>
+            <h2>Stored Users in Database</h2>
+            <p>Every login record saved in your local database appears below (newest first).</p>
+          </div>
+          <span class="level-meta-badge" id="tableCountBadge">0 Records</span>
+        </div>
+        <div class="tense-table-wrap">
+          <table class="tense-table" id="usersTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>E-Mail</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Like Subject</th>
+                <th>Login Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr><td colspan="8" style="text-align:center; color:var(--text-muted)">Loading records…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/registry.js"></script>
+  <script src="js/data-common.js"></script>
+  <script src="js/data-science.js"></script>
+  <script src="js/data-humanities.js"></script>
+  <script src="js/data-quant.js"></script>
+  <script src="js/quiz-extra.js"></script>
+  <script src="js/quiz-20-a.js"></script>
+  <script src="js/quiz-20-b.js"></script>
+  <script src="js/lessons-atoz.js"></script>
+  <script src="js/upsc-deep.js"></script>
+  <script src="js/data-computer.js"></script>
+  <script src="js/more-lessons-common.js"></script>
+  <script src="js/more-lessons-science.js"></script>
+  <script src="js/more-lessons-humquant.js"></script>
+  <script src="js/tn-units-intro.js"></script>
+  <script src="js/tn-30-paragraphs.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

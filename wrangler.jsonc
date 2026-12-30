@@ -1,0 +1,19 @@
+{
+  "name": "dhanziq-college",
+  "account_id": "90c293ca7e7fe81569bd8ec1da4661a",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist-cf",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dhanziq-college-db",
+      "database_id": "8da4ec93-1c33-49be-82f5-d1638997a076"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Addition Subject (11 Subjects) — DHANZIQ</title>
+  <link rel="icon" type="image/svg+xml" href="images/dhanziq-logo.svg">
+  <meta name="description" content="Choose from 11 Addition Subjects: Physics, Chemistry, Bio Botany, Zoology, History, Geography, Civics, Economics, Statistics, Business Maths, and Computer (1,040 lessons & 30 quiz).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="addition" data-base="">
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span class="current">Addition Subject</span>
+      </nav>
+
+      <section class="page-hero">
+        <div class="page-hero-card" style="--subject-color:#0f766e; --subject-soft:#f0fdfa">
+          <div class="page-hero-main">
+            <div class="hero-badge-row">
+              <span class="subject-tag">⊞ 11 Specialized Subjects</span>
+              <span class="level-pill master">Basic → Master</span>
+            </div>
+            <h1>Addition Subject</h1>
+            <p>Select any of the 11 subject buttons below — Science, Humanities, Quantitative, and Technology (<strong>Computer: 1,080 lessons + 30 quiz questions</strong>) — all with animated themes and quizzes.</p>
+            <div class="subject-actions-row">
+              <a href="index.html" class="btn">← Back to Home</a>
+            </div>
+          </div>
+
+          <div class="subject-progress-panel">
+            <div class="progress-top">
+              <span class="progress-pct" id="additionOverallPct">0%</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted)">11 Subjects</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="additionOverallFill" style="background:#0f766e"></div>
+            </div>
+            <div class="progress-caption" id="additionOverallCap">0 of 2,280 paragraphs completed</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="filter-toolbar">
+        <div class="pill-group" role="tablist" aria-label="Filter subjects by category">
+          <button type="button" class="filter-pill active" data-cat-filter="All">All (11)</button>
+          <button type="button" class="filter-pill" data-cat-filter="Science">Science (4)</button>
+          <button type="button" class="filter-pill" data-cat-filter="Humanities">Humanities (4)</button>
+          <button type="button" class="filter-pill" data-cat-filter="Quantitative">Quantitative (2)</button>
+          <button type="button" class="filter-pill" data-cat-filter="Technology">Technology (1)</button>
+        </div>
+
+        <div class="inline-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="additionSearchInput" placeholder="Find a subject (e.g. Physics, Economics)…">
+        </div>
+      </div>
+
+      <!-- 10 Subject Buttons rendered dynamically in exact order 1–10 -->
+      <div class="addition-grid" id="additionGrid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/registry.js"></script>
+  <script src="js/data-common.js"></script>
+  <script src="js/data-science.js"></script>
+  <script src="js/data-humanities.js"></script>
+  <script src="js/data-quant.js"></script>
+  <script src="js/quiz-extra.js"></script>
+  <script src="js/quiz-20-a.js"></script>
+  <script src="js/quiz-20-b.js"></script>
+  <script src="js/lessons-atoz.js"></script>
+  <script src="js/upsc-deep.js"></script>
+  <script src="js/data-computer.js"></script>
+  <script src="js/more-lessons-common.js"></script>
+  <script src="js/more-lessons-science.js"></script>
+  <script src="js/more-lessons-humquant.js"></script>
+  <script src="js/tn-units-intro.js"></script>
+  <script src="js/tn-30-paragraphs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

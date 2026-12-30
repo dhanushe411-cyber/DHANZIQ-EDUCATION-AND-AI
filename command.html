@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command — Send Message to DHANZIQ</title>
+  <link rel="icon" type="image/svg+xml" href="images/dhanziq-logo.svg">
+  <meta name="description" content="Send your command, feedback, or message directly to dhanushe311@gmail.com on DHANZIQ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="command" data-base="">
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span class="current">Command</span>
+      </nav>
+
+      <section class="page-hero">
+        <div class="page-hero-card" style="--subject-color:#0f766e; --subject-soft:#f0fdfa">
+          <div style="display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap">
+            <img src="images/dhanziq-logo.svg" alt="DHANZIQ Logo" class="about-hero-logo">
+            <div class="page-hero-main">
+              <div class="hero-badge-row">
+                <span class="subject-tag">💬 Direct Message to Owner</span>
+                <span class="level-pill basic">dhanushe311@gmail.com</span>
+              </div>
+              <h1>Command</h1>
+              <p>Type your command, feedback, question, or request below and send it straight to <strong>dhanushe311@gmail.com</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="login-layout">
+        <section class="login-card" style="border-top-color:#0f766e">
+          <h2>Send Your Command</h2>
+          <p class="login-sub">Recipient: <strong>dhanushe311@gmail.com</strong></p>
+
+          <div id="cmdFeedback" class="login-feedback" style="display:none"></div>
+
+          <form id="commandForm" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="cmdName">Your Name *</label>
+                <input type="text" id="cmdName" placeholder="Enter your name" required autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label for="cmdEmail">Your E-Mail (Optional)</label>
+                <input type="email" id="cmdEmail" placeholder="yourname@gmail.com" autocomplete="email">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="cmdSubject">Subject</label>
+              <input type="text" id="cmdSubject" placeholder="e.g., Add new lesson / Feedback / Question" value="DHANZIQ User Command">
+            </div>
+
+            <div class="form-field">
+              <label for="cmdText">Command / Message *</label>
+              <textarea id="cmdText" rows="6" placeholder="Write your command or message here to send to dhanushe311@gmail.com…" required></textarea>
+            </div>
+
+            <div class="login-actions">
+              <button type="submit" class="btn btn-primary" id="cmdSendBtn" style="--subject-color:#0f766e">📨 Send Command</button>
+              <button type="button" class="btn" id="cmdGmailBtn">↗ Open in Gmail</button>
+              <button type="button" class="btn" id="cmdMailtoBtn">✉ Default Mail App</button>
+              <button type="button" class="btn" id="cmdClearBtn">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="login-side-card">
+          <h3>How Sending Works</h3>
+          <ul class="db-info-list">
+            <li><strong>To Gmail:</strong> <code>dhanushe311@gmail.com</code></li>
+            <li><strong>Send Command:</strong> Sends directly via FormSubmit email API *(first time only, confirm the activation mail in Gmail)*.</li>
+            <li><strong>Open in Gmail:</strong> Opens Gmail Compose pre-filled with your exact text (works instantly even without FormSubmit setup).</li>
+            <li><strong>Default Mail App:</strong> Opens your device's email app with <code>mailto:</code>.</li>
+          </ul>
+          <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:1.1rem">
+            <a href="about.html" class="btn">← Go to About</a>
+            <a href="index.html" class="btn">🏠 Back to Home</a>
+          </div>
+        </aside>
+      </div>
+
+      <section class="atoz-card" style="margin-bottom:3rem">
+        <div class="atoz-head">
+          <div>
+            <h2>Sent Commands History</h2>
+            <p>Recent commands you sent from this browser.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="clearCmdHistoryBtn">Clear History</button>
+        </div>
+        <div id="cmdHistoryList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/registry.js"></script>
+  <script src="js/data-common.js"></script>
+  <script src="js/data-science.js"></script>
+  <script src="js/data-humanities.js"></script>
+  <script src="js/data-quant.js"></script>
+  <script src="js/quiz-extra.js"></script>
+  <script src="js/quiz-20-a.js"></script>
+  <script src="js/quiz-20-b.js"></script>
+  <script src="js/lessons-atoz.js"></script>
+  <script src="js/upsc-deep.js"></script>
+  <script src="js/data-computer.js"></script>
+  <script src="js/more-lessons-common.js"></script>
+  <script src="js/more-lessons-science.js"></script>
+  <script src="js/more-lessons-humquant.js"></script>
+  <script src="js/tn-units-intro.js"></script>
+  <script src="js/tn-30-paragraphs.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/command.js"></script>
+</body>
+</html>

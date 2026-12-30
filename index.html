@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DHANZIQ — Open Free For Students (A to Z Lessons &amp; Quizzes)</title>
+  <link rel="icon" type="image/svg+xml" href="images/dhanziq-logo.svg">
+  <meta name="description" content="DHANZIQ Open Free For Students portal covering Tamil Common, English, Maths Common, and all subjects with A to Z lessons and quizzes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home" data-base="">
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <span class="eyebrow">🎓 DHANZIQ · Open Free For Students</span>
+          <h1>Master Every Subject from <span class="hero-gradient">Foundations to Mastery</span></h1>
+          <p>கற்றல் ஒரு பயணம்; அறிவு அதன் வெற்றி!</p>
+        </div>
+
+        <!-- Category Filter & Quick Search for All 14 Subjects -->
+        <div class="filter-toolbar" style="position:relative; z-index:1; margin-bottom:1.15rem">
+          <div class="pill-group" role="tablist" aria-label="Filter subjects by category">
+            <button type="button" class="filter-pill active" data-home-cat="All">All Subjects (14)</button>
+            <button type="button" class="filter-pill" data-home-cat="Language">Language (2)</button>
+            <button type="button" class="filter-pill" data-home-cat="Mathematics">Mathematics (1)</button>
+            <button type="button" class="filter-pill" data-home-cat="Science">Science (4)</button>
+            <button type="button" class="filter-pill" data-home-cat="Humanities">Humanities (4)</button>
+            <button type="button" class="filter-pill" data-home-cat="Quantitative">Quantitative (2)</button>
+            <button type="button" class="filter-pill" data-home-cat="Technology">Technology (1)</button>
+          </div>
+          <div class="inline-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="homeSubjectSearch" placeholder="Find any subject (e.g. Physics, Computer)…">
+          </div>
+        </div>
+
+        <!-- ALL 14 Subjects Displayed Directly on the Home Page -->
+        <div class="home-all-grid" id="homeAllSubjectsGrid" aria-label="All 14 Subjects"></div>
+
+        <!-- Featured Competitive Exam Hubs: UPSC & TNPSC -->
+
+        <div class="featured-duo" aria-label="Competitive Exam Hubs">
+          <a class="main-subject-btn upsc-featured" href="upsc.html" style="--btn-accent:#b45309; --btn-soft:#fffbeb">
+            <div class="upsc-featured-left">
+              <div class="main-btn-icon">🏛</div>
+              <div class="upsc-featured-body">
+                <span class="main-btn-num">Button 5 · 4 Sections · 5 PDFs</span>
+                <h2>UPSC</h2>
+                <p>Dedicated UPSC PDF Library with 4 buttons: <strong>History</strong> (1.pdf &amp; 2.pdf), <strong>Geography</strong> (3.pdf), <strong>Economics</strong> (4.pdf), and <strong>Current Affair</strong> (5.pdf).</p>
+              </div>
+            </div>
+            <div class="upsc-featured-right">
+              <span class="main-btn-cta" style="font-size:1rem">Open UPSC PDFs <span class="arrow">→</span></span>
+              <span class="level-meta-badge">5 Complete PDFs</span>
+            </div>
+          </a>
+
+          <a class="main-subject-btn upsc-featured" href="tnpsc.html" style="--btn-accent:#15803d; --btn-soft:#f0fdf4">
+            <div class="upsc-featured-left">
+              <div class="main-btn-icon" style="background:#f0fdf4; color:#15803d">📜</div>
+              <div class="upsc-featured-body">
+                <span class="main-btn-num">Button 6 · 13 Official Books · 39 PDFs</span>
+                <h2>TNPSC</h2>
+                <p>Complete official books from <strong>tnpsc.gov.in</strong>: Constitution of India, Fundamental Rules, Service Rules, TA Rules, Budget, Pension, Treasury, Account &amp; Financial Codes.</p>
+              </div>
+            </div>
+            <div class="upsc-featured-right">
+              <span class="main-btn-cta" style="font-size:1rem; color:#15803d">Open TNPSC Books <span class="arrow">→</span></span>
+              <span class="level-meta-badge">39 Official PDFs</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Very Important Featured Button: Program (4 Tracks: Front-End, Back-End, Java, Python) -->
+        <a class="program-hero-btn" href="program.html" aria-label="Open Program courses">
+          <div class="program-hero-left">
+            <div class="program-hero-icon">🚀</div>
+            <div>
+              <span class="program-hero-pill">⭐ Very Important · Video + 400 Paragraphs</span>
+              <h2>Program</h2>
+              <p>Master coding with 4 full video courses &amp; <strong>100 detailed textbook paragraphs each</strong>: <strong>Front-End</strong>, <strong>Back-End</strong>, <strong>Java</strong>, and <strong>Python</strong> — complete with live animated UI &amp; code examples.</p>
+            </div>
+          </div>
+          <span class="program-hero-cta">Start Program →</span>
+        </a>
+
+        <div class="stats-strip">
+          <div class="stat-card">
+            <div class="stat-value">14</div>
+            <div class="stat-label">Complete Subject Pages</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4 Tiers</div>
+            <div class="stat-label">Basic → Intermediate → Advanced → Master</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">2,640</div>
+            <div class="stat-label">Long Textbook Paragraphs (30 / Unit)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="homeOverallDone">0 / 2,640</div>
+            <div class="stat-label">Your Paragraphs Completed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>How Every Subject Works</h2>
+            <p>Each of the 13 subjects has its own unique background theme plus two buttons: <strong>Lesson</strong> (A to Z from Basic to Master) and <strong>Quiz</strong> (20 questions per subject, 260 total).</p>
+          </div>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-card">
+            <span class="level-pill basic">Level 1 · Basic</span>
+            <h3>Foundations</h3>
+            <p>Core definitions, essential symbols, terminology, and intuitive starter examples to build confidence quickly.</p>
+          </div>
+          <div class="roadmap-card">
+            <span class="level-pill intermediate">Level 2 · Intermediate</span>
+            <h3>Core Concepts</h3>
+            <p>Key rules, equations, frameworks, and standard exam problem-solving patterns across every syllabus unit.</p>
+          </div>
+          <div class="roadmap-card">
+            <span class="level-pill advanced">Level 3 · Advanced</span>
+            <h3>Analytical &amp; Applied</h3>
+            <p>Multi-step derivations, case studies, models, and competitive-exam rigor connecting concepts together.</p>
+          </div>
+          <div class="roadmap-card">
+            <span class="level-pill master">Level 4 · Master</span>
+            <h3>Synthesis &amp; Research</h3>
+            <p>Expert theory, proofs, contemporary research frontiers, and real-world analytical mastery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/registry.js"></script>
+  <script src="js/data-common.js"></script>
+  <script src="js/data-science.js"></script>
+  <script src="js/data-humanities.js"></script>
+  <script src="js/data-quant.js"></script>
+  <script src="js/quiz-extra.js"></script>
+  <script src="js/quiz-20-a.js"></script>
+  <script src="js/quiz-20-b.js"></script>
+  <script src="js/lessons-atoz.js"></script>
+  <script src="js/upsc-deep.js"></script>
+  <script src="js/data-computer.js"></script>
+  <script src="js/more-lessons-common.js"></script>
+  <script src="js/more-lessons-science.js"></script>
+  <script src="js/more-lessons-humquant.js"></script>
+  <script src="js/tn-units-intro.js"></script>
+  <script src="js/tn-30-paragraphs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
